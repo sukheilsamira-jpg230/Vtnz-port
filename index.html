@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English ↔ Portuguese Verb Tutor · Tenses & “Ando”</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(145deg, #f7f3e9 0%, #e8e0d5 100%);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .tutor-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 250, 240, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 0 8px 16px rgba(0, 0, 0, 0.1);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #fff4e0;
+      transition: all 0.2s;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #2d2a24;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #c9b79b;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+    h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      background: #b8a58b;
+      color: #fefcf7;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+    .verb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 1.8rem;
+    }
+    @media (max-width: 700px) {
+      .verb-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+    .tense-block {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.5rem 1.8rem;
+      box-shadow: inset 0 1px 4px #fffaf2, 0 8px 18px rgba(90, 70, 50, 0.12);
+      border: 1px solid #ede3d4;
+    }
+    .tense-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #3f352b;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px dashed #dac9b6;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .tense-title span {
+      background: #b7a183;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+    .conj-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      background: #f7f1e9;
+      padding: 0.8rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 0.9rem;
+    }
+    .conj-row strong {
+      font-size: 1.2rem;
+      color: #1f1b16;
+      min-width: 80px;
+    }
+    .conj-row .eng {
+      color: #2d4b5c;
+      font-weight: 500;
+    }
+    .conj-row .por {
+      color: #8b3f2b;
+      font-weight: 600;
+    }
+    .translation-badge {
+      background: #e6dccc;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #3d3328;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .reason-box {
+      background: #f2ebe1;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #2d251f;
+      border-left: 5px solid #b39278;
+      box-shadow: inset 0 1px 3px #fffcf5;
+      line-height: 1.5;
+    }
+    .reason-box i {
+      color: #8e6b4f;
+      font-style: italic;
+    }
+    .ando-highlight {
+      background: #d7c9b6;
+      padding: 0.1rem 0.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #3c281b;
+    }
+    .future-past-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .future-past-group .conj-row {
+      flex: 1 1 180px;
+      margin-bottom: 0.5rem;
+    }
+    .video-section {
+      margin-top: 2.2rem;
+      background: #e5d9cb;
+      border-radius: 3rem;
+      padding: 1rem 1.8rem 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border: 1px solid #d2bea8;
+    }
+    .video-section a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #1f1a14;
+      color: #f5eee7;
+      text-decoration: none;
+      padding: 0.7rem 2rem 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      box-shadow: 0 4px 0 #0b0907;
+      border: 1px solid #7d6b58;
+    }
+    .video-section a:hover {
+      background: #3b3127;
+      transform: scale(1.02);
+      box-shadow: 0 6px 0 #0b0907;
+    }
+    .video-section a i {
+      font-size: 1.6rem;
+    }
+    .tutor-note {
+      font-size: 1rem;
+      color: #2f2a22;
+      background: #faf3ea;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 400;
+    }
+    .tutor-note strong {
+      color: #804d30;
+    }
+    hr {
+      margin: 1.2rem 0;
+      border: 1px solid #dacfc1;
+      opacity: 0.4;
+    }
+    .footer-tip {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.9rem;
+      color: #5b4d3b;
+      margin-top: 0.5rem;
+    }
+    .lang-tag {
+      background: #b29a81;
+      color: white;
+      border-radius: 30px;
+      padding: 0 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+<div class="tutor-card">
+  <h1>
+    📘 English · Portuguese Verb Tutor
+    <small>present · continuous · past · future</small>
+  </h1>
+
+  <!-- VERB GRID: two columns (Present & Continuous) -->
+  <div class="verb-grid">
+    <!-- SIMPLE PRESENT -->
+    <div class="tense-block">
+      <div class="tense-title">
+        ⚡ Simple Present
+        <span>habits / facts</span>
+      </div>
+      <div class="conj-row">
+        <strong>I / You / We / They</strong>
+        <span class="eng">speak</span>
+        <span class="por">falo</span>
+        <span class="translation-badge">🇬🇧 falo / falamos</span>
+      </div>
+      <div class="conj-row">
+        <strong>He / She / It</strong>
+        <span class="eng">speaks</span>
+        <span class="por">fala</span>
+        <span class="translation-badge">🇵🇹 ele/ela fala</span>
+      </div>
+      <div class="reason-box">
+        <i>📘 “Speak” (base form) + -s for 3rd person singular.</i>  
+        In Portuguese, each pronoun has a distinct ending: <strong>falo, falas, fala, falamos, falais, falam</strong>.  
+        We use the simple present for routines, facts, and general truths.
+      </div>
+    </div>
+
+    <!-- PRESENT CONTINUOUS + ANDO explanation -->
+    <div class="tense-block">
+      <div class="tense-title">
+        🌀 Present Continuous
+        <span>ação em progresso</span>
+      </div>
+      <div class="conj-row">
+        <strong>I</strong>
+        <span class="eng">am speaking</span>
+        <span class="por">estou falando</span>
+        <span class="translation-badge">🇧🇷 estou + falando</span>
+      </div>
+      <div class="conj-row">
+        <strong>He / She / It</strong>
+        <span class="eng">is speaking</span>
+        <span class="por">está falando</span>
+        <span class="translation-badge">🇵🇹 está a falar*</span>
+      </div>
+      <div class="conj-row">
+        <strong>You / We / They</strong>
+        <span class="eng">are speaking</span>
+        <span class="por">estamos / estão falando</span>
+        <span class="translation-badge">🇧🇷 estamos falando</span>
+      </div>
+      <div class="reason-box" style="border-left-color: #b3825a;">
+        <span class="ando-highlight">🔹 “Ando / Andando” ?</span>  
+        In Portuguese, the <strong>gerúndio</strong> ends in <em>-ando</em> (for -ar verbs), <em>-endo</em> (for -er), <em>-indo</em> (for -ir).  
+        Example: <strong>falando</strong> (speaking), <strong>comendo</strong> (eating), <strong>dormindo</strong> (sleeping).  
+        <i>Why “ando”?</i> Because it’s the gerund suffix for 1st conjugation (-ar) verbs. It indicates ongoing action, like “-ing” in English.
+      </div>
+    </div>
+  </div>
+
+  <!-- PAST & FUTURE grouped -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 0.5rem 0 1.2rem;">
+    <!-- PAST TENSE -->
+    <div class="tense-block" style="background: #f3ede6;">
+      <div class="tense-title" style="border-bottom-color: #b58d6e;">
+        ⏳ Past Tense
+        <span>preterite / simple past</span>
+      </div>
+      <div class="conj-row">
+        <strong>I / He / She / It</strong>
+        <span class="eng">spoke</span>
+        <span class="por">falei / falou</span>
+        <span class="translation-badge">🇵🇹 eu falei</span>
+      </div>
+      <div class="conj-row">
+        <strong>You / We / They</strong>
+        <span class="eng">spoke</span>
+        <span class="por">falou / falamos / falaram</span>
+        <span class="translation-badge">🇧🇷 vocês falaram</span>
+      </div>
+      <div class="reason-box" style="border-left-color: #8f6b4e;">
+        <i>📅 Past (preterite) indicates a completed action.</i>  
+        In English, “spoke” is the irregular past form. In Portuguese, each person has a specific ending:  
+        <strong>falei, falaste, falou, falamos, falastes, falaram</strong>.  
+        Translation: “I spoke” = “eu falei”.
+      </div>
+    </div>
+
+    <!-- FUTURE TENSE -->
+    <div class="tense-block" style="background: #f3ede6;">
+      <div class="tense-title" style="border-bottom-color: #b58d6e;">
+        🔮 Future Tense
+        <span>will + infinitive</span>
+      </div>
+      <div class="conj-row">
+        <strong>I / He / She / It</strong>
+        <span class="eng">will speak</span>
+        <span class="por">falarei / falará</span>
+        <span class="translation-badge">🇵🇹 eu falarei</span>
+      </div>
+      <div class="conj-row">
+        <strong>You / We / They</strong>
+        <span class="eng">will speak</span>
+        <span class="por">falaremos / falarão</span>
+        <span class="translation-badge">🇧🇷 nós falaremos</span>
+      </div>
+      <div class="reason-box" style="border-left-color: #8f6b4e;">
+        <i>⏩ “Will” + base verb (speak).</i>  
+        In Portuguese, the future is formed by adding endings to the infinitive:  
+        <strong>falarei, falarás, falará, falaremos, falareis, falarão</strong>.  
+        Translation: “I will speak” = “eu falarei” (or “vou falar” in colloquial BR).
+      </div>
+    </div>
+  </div>
+
+  <!-- Extra: ANDO deep-dive & comparison -->
+  <div style="background: #dacfc1; border-radius: 2rem; padding: 1.2rem 1.8rem; margin: 1rem 0 1.2rem;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem;">
+      <span style="font-weight: 600; color: #1f1a15;">🧑‍🏫 Tutor explains “ANDO” (gerund):</span>
+      <span style="background: #2f281f; color: #f5ede3; padding: 0.2rem 1.2rem; border-radius: 30px;">-ando · -endo · -indo</span>
+      <span style="font-size: 0.95rem; background: #ede3d6; padding: 0.2rem 1rem; border-radius: 30px;">
+        <strong>falar</strong> → fal<em>ando</em> &nbsp;|&nbsp; <strong>comer</strong> → com<em>endo</em> &nbsp;|&nbsp; <strong>partir</strong> → part<em>indo</em>
+      </span>
+    </div>
+    <div style="margin-top: 0.6rem; font-size: 0.95rem; color: #2c241d; background: #e7dccc; padding: 0.4rem 1rem; border-radius: 30px;">
+      🇧🇷 <strong>“Estou falando”</strong> = I am speaking. The <em>-ando</em> suffix is the Portuguese equivalent of the English “-ing”. 
+      In European Portuguese, they often use “estar a + infinitive” (estou a falar), but the gerund (ando) is widely used in Brazil and understood everywhere.
+    </div>
+  </div>
+
+  <!-- VIDEO + TRANSLATION NOTE -->
+  <div class="video-section">
+    <div style="display: flex; align-items: center; gap: 0.8rem;">
+      <span style="font-size: 2rem;">🎥</span>
+      <span style="font-weight: 500; color: #281f18;">Watch a full conjugation walkthrough:</span>
+    </div>
+    <a href="https://youtu.be/Iw0tO-anbEQ" target="_blank" rel="noopener">
+      <span style="font-size: 1.2rem;">▶</span>  YouTube · Portuguese verbs
+    </a>
+    <div class="tutor-note">
+      <strong>🔁 Translation & reasons:</strong> Each tense conveys time & mood. 
+      The simple present describes habits, the continuous focuses on the “now”, 
+      past shows completed events, and future indicates predictions or plans.
+    </div>
+  </div>
+
+  <!-- EXTRA: Example with another verb (to show Ando) -->
+  <hr>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; background: #efeadf; border-radius: 2rem; padding: 0.8rem 1.8rem;">
+    <div><strong>⚡ more examples:</strong> <span style="background: #dccfc0; padding: 0 0.8rem; border-radius: 20px;">comer</span> → com<strong>endo</strong> (eating) · <span style="background: #dccfc0; padding: 0 0.8rem; border-radius: 20px;">dormir</span> → dorm<strong>indo</strong> (sleeping)</div>
+    <div><span style="background: #bdaa92; padding: 0.1rem 1rem; border-radius: 30px; color: #1d1712;">🇺🇸 “I am eating” = Estou comendo</span></div>
+    <div><span style="background: #bdaa92; padding: 0.1rem 1rem; border-radius: 30px; color: #1d1712;">🇵🇹 “Ele está falando” = He is speaking</span></div>
+  </div>
+
+  <div class="footer-tip">
+    <span>🧑‍🏫 Tutor tip: <i>“Ando” appears in gerund for -ar verbs. Use it for ongoing actions!</i></span>
+  </div>
+</div>
+</body>
+</html>
